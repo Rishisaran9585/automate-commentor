@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automate Commentor Settings</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="settings.css">
+</head>
+
+<body class="settings-body">
+  <header class="settings-header shadow-sm">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center justify-content-between py-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../icon.png" alt="Automate Commentor" width="36" height="36" class="rounded">
+          <h1 class="settings-page-title mb-0 fw-bold text-dark">Automate Commentor</h1>
+        </div>
+        <button type="button" id="btnViewPost" class="btn btn-primary px-4 py-2 fw-semibold">VIEW POST</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="settings-main py-4 py-md-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-7">
+          <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="settings-page-title fw-bold text-dark mb-1">Automate Commentor Settings</h2>
+              <p class="text-muted mb-4 settings-same-size">Set your Automate Commentor settings</p>
+
+              <form id="settingsForm">
+                <input type="hidden" id="postId" />
+                <input type="hidden" id="postUrl" />
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold" for="postTitle">Post Title</label>
+                  <input type="text" id="postTitle" class="form-control" placeholder="e.g. testing" />
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold" for="description">Description</label>
+                  <textarea id="description" class="form-control" rows="3" placeholder="Describe your post"></textarea>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">Set Keywords <span class="text-danger">*</span></label>
+                  <p class="form-text text-muted mb-2 settings-same-size">You can add multiple variations of your
+                    keywords.</p>
+                  <div class="tag-input-wrap form-control d-flex flex-wrap align-items-center gap-2 py-2 px-3"
+                    style="min-height: 48px;">
+                    <div id="keywordsTags" class="tag-list d-flex flex-wrap gap-2"></div>
+                    <input type="text" id="keywordsInput" class="tag-input border-0 flex-grow-1 min-width-180"
+                      placeholder="Enter your keyword and press Enter" />
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">Reply List(s) <span class="text-danger">*</span></label>
+                  <p class="form-text text-muted mb-2 settings-same-size">You can add multiple variations of your reply.
+                  </p>
+                  <div class="tag-input-wrap form-control d-flex flex-wrap align-items-center gap-2 py-2 px-3"
+                    style="min-height: 48px;">
+                    <div id="repliesTags" class="tag-list d-flex flex-wrap gap-2"></div>
+                    <input type="text" id="repliesInput" class="tag-input border-0 flex-grow-1 min-width-180"
+                      placeholder="Type your reply variation and press Enter" />
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="form-check">
+                    <input type="checkbox" id="fallbackEnabled" class="form-check-input" checked />
+                    <label class="form-check-label fw-medium" for="fallbackEnabled">Enable Fall Back Reply
+                      List(s)</label>
+                  </div>
+                </div>
+
+                <div class="mb-4 fallback-group">
+                  <label class="form-label fw-semibold">Fallback Reply List(s)</label>
+                  <p class="form-text text-muted mb-2 settings-same-size">You can add multiple variations of your reply.
+                  </p>
+                  <div class="tag-input-wrap form-control d-flex flex-wrap align-items-center gap-2 py-2 px-3"
+                    style="min-height: 48px;">
+                    <div id="fallbackTags" class="tag-list d-flex flex-wrap gap-2"></div>
+                    <input type="text" id="fallbackInput" class="tag-input border-0 flex-grow-1 min-width-180"
+                      placeholder="Type your reply variation and press Enter" />
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold" for="messageGroup">Select Message Group(s)</label>
+                  <select id="messageGroup" class="form-select"></select>
+                  <p class="form-text text-muted mt-1 mb-0 settings-same-size">Templates created in the popup appear
+                    here.</p>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">Tag User</label>
+                  <div class="d-flex gap-4">
+                    <div class="form-check">
+                      <input type="radio" name="tagUser" id="tagUserYes" value="yes" class="form-check-input" checked />
+                      <label class="form-check-label" for="tagUserYes">Yes</label>
+                    </div>
+                    <div class="form-check">
+                      <input type="radio" name="tagUser" id="tagUserNo" value="no" class="form-check-input" />
+                      <label class="form-check-label" for="tagUserNo">No</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold" for="minDelay">Minimum Time to Reply (seconds)</label>
+                    <input type="number" id="minDelay" class="form-control" value="60" min="60" />
+                    <p class="form-text text-muted mb-0 settings-same-size">Minimum 60 seconds</p>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold" for="randomDelay">Random Delay (seconds)</label>
+                    <input type="number" id="randomDelay" class="form-control" value="30" min="0" />
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold" for="pauseAfter">Pause After (x) Reply</label>
+                    <input type="number" id="pauseAfter" class="form-control" placeholder="Number of replies" min="0" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold" for="cooldown">Take a Pause for (x) Minute(s)</label>
+                    <input type="number" id="cooldown" class="form-control" placeholder="Number of minutes" min="0" />
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="form-check">
+                    <input type="checkbox" id="randomDelayPause" class="form-check-input" />
+                    <label class="form-check-label" for="randomDelayPause">Random delay time for pause after X reply
+                      (seconds) — optional</label>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">Latest Post Engagement</label>
+                  <div class="d-flex gap-4">
+                    <div class="form-check">
+                      <input type="radio" name="engagement" id="engagementYes" value="yes" class="form-check-input"
+                        checked />
+                      <label class="form-check-label" for="engagementYes">Yes</label>
+                    </div>
+                    <div class="form-check">
+                      <input type="radio" name="engagement" id="engagementNo" value="no" class="form-check-input" />
+                      <label class="form-check-label" for="engagementNo">No</label>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end">
+                  <button type="submit" class="btn btn-primary btn-lg px-4 py-2 fw-semibold">Save</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+
+</html>

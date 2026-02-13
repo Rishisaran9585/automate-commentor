@@ -1,0 +1,190 @@
+/* Automate Commentor - Content script styles (menu item + modal only; no outer Use button) */
+
+/* Create New / Clone modal */
+.ppp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ppp-modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.ppp-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #65676b;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.ppp-modal-close:hover {
+  color: #000;
+}
+
+.ppp-modal-text {
+  margin: 0 0 20px 0;
+  font-size: 15px;
+  color: #1c1e21;
+  line-height: 1.4;
+}
+
+.ppp-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.ppp-btn {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #1877f2;
+  color: #fff;
+}
+
+.ppp-btn:hover {
+  background: #166fe5;
+}
+
+.ppp-btn-clone {
+  background: #1877f2;
+  color: #fff;
+}
+
+/* Tab-in-use overlay (pinned tab when automation is running) */
+.ac-tab-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483646;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: rgba(0, 0, 0, 0.35);
+}
+.ac-tab-overlay-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 32px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+.ac-tab-overlay-logo {
+  margin-bottom: 16px;
+}
+.ac-tab-overlay-logo img {
+  width: 56px;
+  height: 56px;
+  display: block;
+  margin: 0 auto;
+}
+.ac-tab-overlay-msg1 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1877f2;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+.ac-tab-overlay-msg2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1877f2;
+  margin: 0 0 20px 0;
+  line-height: 1.3;
+}
+.ac-tab-overlay-msg2 u {
+  text-decoration: underline;
+}
+.ac-tab-overlay-desc {
+  font-size: 14px;
+  color: #333;
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+  max-width: 100%;
+  word-break: break-word;
+}
+.ac-tab-overlay-warn {
+  font-size: 15px;
+  font-weight: 700;
+  color: #c00;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Injected item inside 3-dots menu (same box as Pin post, Save Post, etc.) */
+.ppp-menu-item-injected {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ppp-menu-item-injected:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.ppp-menu-item-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.ppp-menu-item-icon-wrap .ppp-menu-item-icon,
+.ppp-menu-item-injected .ppp-menu-item-icon {
+  width: 20px;
+  height: 20px;
+  color: #1877f2;
+}
+
+/* Menu item icon image – ensure it displays (data URL or extension icon) */
+.ppp-menu-item-injected .ppp-menu-item-icon-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.ppp-menu-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ppp-menu-item-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1c1e21;
+  line-height: 1.2;
+}
+
+.ppp-menu-item-desc {
+  font-size: 13px;
+  color: #65676b;
+  line-height: 1.2;
+}

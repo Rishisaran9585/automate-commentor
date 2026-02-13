@@ -1,0 +1,184 @@
+/* Automate Commentor - Settings page (Bootstrap 5 + premium overrides)
+   Clear sections, consistent spacing, accessible controls */
+
+:root {
+  --primary: #1877f2;
+  --primary-dark: #166fe5;
+  --bg: #f0f2f5;
+  --card-bg: #fff;
+  --border: #e4e6eb;
+  --text: #1c1e21;
+  --text-muted: #65676b;
+  --radius: 10px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --touch-min: 44px;
+}
+
+/* Single font size for all content */
+.settings-body,
+.settings-body .form-label,
+.settings-body .form-control,
+.settings-body .form-select,
+.settings-body .form-check-label,
+.settings-body .btn,
+.settings-body .settings-page-title,
+.settings-body .settings-same-size,
+.settings-body .form-text {
+  font-size: 0.9375rem;
+}
+
+.settings-body {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.settings-header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-main .card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* Section grouping for clarity */
+.settings-main .mb-4 {
+  margin-bottom: var(--space-5) !important;
+}
+
+.settings-main .form-label {
+  margin-bottom: var(--space-2);
+  display: block;
+}
+
+.settings-main .form-control,
+.settings-main .form-select {
+  min-height: var(--touch-min);
+  padding: var(--space-3) var(--space-4);
+}
+
+.settings-main .form-control:focus,
+.settings-main .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.2);
+}
+
+.settings-main .btn {
+  min-height: var(--touch-min);
+  padding: var(--space-3) var(--space-5);
+}
+
+.settings-main .btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.settings-main .form-check-input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.125rem;
+}
+
+.settings-main .form-check-label {
+  margin-left: var(--space-2);
+  cursor: pointer;
+}
+
+/* Tag input wrap: looks like a single form control */
+.tag-input-wrap {
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+}
+
+.tag-input-wrap:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.2);
+}
+
+.tag-input {
+  outline: none;
+  font-size: inherit;
+  min-width: 180px;
+}
+
+.tag-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Section divider */
+.settings-main hr.my-4 {
+  margin: var(--space-5) 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Tag chips */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  background: #e7f3ff;
+  border: 1px solid var(--primary);
+  border-radius: 1rem;
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.tag-chip .tag-remove {
+  background: none;
+  border: none;
+  padding: 0 0.1rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  line-height: 1;
+  color: var(--text-muted);
+  border-radius: 50%;
+}
+
+.tag-chip .tag-remove:hover {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* Form control consistency */
+.form-control,
+.form-select {
+  border-radius: var(--radius);
+  border-color: var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(24, 119, 242, 0.25);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  border-radius: var(--radius);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* Fallback group visibility (toggled by JS) */
+.fallback-group {
+  transition: opacity 0.2s ease;
+}
